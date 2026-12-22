@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SinggahStay - Villa Mediterania & Staycation Terkurasi</title>
+    <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Flatpickr CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                    },
+                    colors: {
+                        cream: '#F9F6F0',
+                        sand: '#EFE8DC',
+                        borderwarm: '#D6C7B2',
+                        mediterranean: {
+                            DEFAULT: '#8C5E3C',
+                            dark: '#734B2E',
+                            light: '#E8DDD0',
+                        },
+                        espresso: '#4A3222',
+                        muted: '#7A6454',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar bertema Earthy */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F9F6F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D6C7B2;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8C5E3C;
+        }
+
+        /* Animasi Modal & Lightbox */
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.96) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-animate {
+            animation: modalFadeIn 0.25s ease-out forwards;
+        }
+        @keyframes toastSlideUp {
+            from { opacity: 0; transform: translate(-50%, 16px); }
+            to { opacity: 1; transform: translate(-50%, 0); }
+        }
+        .toast-animate {
+            animation: toastSlideUp 0.28s ease-out forwards;
+        }
+
+        /* Hide scrollbar pada thumbnail strip tapi tetap bisa di-scroll */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* ================= KUSTOMISASI FLATPICKR TEMA VILLA MEDITERANIA ================= */
+        .flatpickr-calendar {
+            background: #F9F6F0 !important;
+            border: 1px solid #D6C7B2 !important;
+            border-radius: 1.25rem !important;
+            box-shadow: 0 20px 45px -10px rgba(74, 50, 34, 0.22) !important;
+            font-family: 'Plus Jakarta Sans', sans-serif !important;
+            padding: 10px !important;
+            width: 312px !important;
+            overflow: hidden;
+        }
+        .flatpickr-calendar:before,
+        .flatpickr-calendar:after {
+            display: none !important;
+        }
+        .flatpickr-months {
+            background: transparent !important;
+            padding: 4px 0 8px 0 !important;
+            align-items: center !important;
+        }
+        .flatpickr-months .flatpickr-month {
+            background: transparent !important;
+            color: #4A3222 !important;
+            fill: #4A3222 !important;
+            height: 36px !important;
+        }
+        .flatpickr-current-month {
+            font-family: 'Cormorant Garamond', serif !important;
+            font-size: 1.35rem !important;
+            font-weight: 700 !important;
+            color: #4A3222 !important;
+            padding-top: 2px !important;
+        }
+        .flatpickr-current-month .flatpickr-monthDropdown-months {
+            background: #F9F6F0 !important;
+            color: #4A3222 !important;
+            font-weight: 700 !important;
+            border-radius: 8px;
+        }
+        .flatpickr-current-month .flatpickr-monthDropdown-months:hover {
+            background: #EFE8DC !important;
+        }
+        .flatpickr-current-month input.cur-year {
+            color: #4A3222 !important;
+            font-weight: 700 !important;
+        }
+        .flatpickr-months .flatpickr-prev-month,
+        .flatpickr-months .flatpickr-next-month {
+            color: #4A3222 !important;
+            fill: #4A3222 !important;
+            border-radius: 9999px !important;
+            padding: 6px !important;
+            height: 32px !important;
+            width: 32px !important;
+            top: 12px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            transition: background 0.2s ease !important;
+        }
+        .flatpickr-months .flatpickr-prev-month { left: 10px !important; }
+        .flatpickr-months .flatpickr-next-month { right: 10px !important; }
+        .flatpickr-months .flatpickr-prev-month:hover,
+        .flatpickr-months .flatpickr-next-month:hover {
+            background: #EFE8DC !important;
+            color: #8C5E3C !important;
+        }
+        .flatpickr-months .flatpickr-prev-month svg,
+        .flatpickr-months .flatpickr-next-month svg {
+            width: 12px !important;
+            height: 12px !important;
+        }
+        .flatpickr-weekdays {
+            background: transparent !important;
+            margin-bottom: 4px !important;
+        }
+        span.flatpickr-weekday {
+            background: transparent !important;
+            color: #8C5E3C !important;
+            font-size: 0.7rem !important;
+            font-weight: 700 !important;
+            text-transform: uppercase !important;
+            letter-spacing: 0.05em !important;
+        }
+        .flatpickr-days {
+            width: 100% !important;
+        }
+        .dayContainer {
+            width: 100% !important;
+            min-width: 100% !important;
+            max-width: 100% !important;
+        }
+        .flatpickr-day {
+            color: #4A3222 !important;
+            font-weight: 500 !important;
+            font-size: 0.85rem !important;
+            border-radius: 9999px !important;
+            height: 38px !important;
+            line-height: 38px !important;
+            max-width: 38px !important;
+            margin: 1px auto !important;
+            border: 1px solid transparent !important;
+            transition: all 0.15s ease !important;
+        }
+        .flatpickr-day:hover,
+        .flatpickr-day:focus {
+            background: #EFE8DC !important;
+            border-color: #D6C7B2 !important;
+            color: #4A3222 !important;
+        }
+        .flatpickr-day.today {
+            border-color: #8C5E3C !important;
+            color: #8C5E3C !important;
+            font-weight: 700 !important;
+        }
+        .flatpickr-day.today:hover {
+            background: #EFE8DC !important;
+            color: #4A3222 !important;
+        }
+        .flatpickr-day.selected,
+        .flatpickr-day.startRange,
+        .flatpickr-day.endRange,
+        .flatpickr-day.selected:hover,
+        .flatpickr-day.startRange:hover,
+        .flatpickr-day.endRange:hover {
+            background: #8C5E3C !important;
+            border-color: #8C5E3C !important;
+            color: #F9F6F0 !important;
+            font-weight: 700 !important;
+            box-shadow: 0 4px 10px rgba(140, 94, 60, 0.35) !important;
+        }
+        .flatpickr-day.flatpickr-disabled,
+        .flatpickr-day.flatpickr-disabled:hover {
+            color: #C9B7A5 !important;
+            background: transparent !important;
+            border-color: transparent !important;
+        }
+        .flatpickr-day.prevMonthDay,
+        .flatpickr-day.nextMonthDay {
+            color: #BFAEA0 !important;
+        }
+    </style>
+</head>
+<body class="bg-cream text-espresso font-sans antialiased selection:bg-mediterranean selection:text-cream">
+
+    <!-- ================= NAVBAR ================= -->
+    <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-borderwarm/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Logo -->
+                <a href="#beranda" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-t-full rounded-b-lg bg-espresso text-cream flex items-center justify-center shadow-sm group-hover:bg-mediterranean transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                        </svg>
+                    </div>
+                    <div class="leading-none">
+                        <span class="block text-xl font-serif font-bold tracking-wide text-espresso">Singgah<span class="text-mediterranean italic">Stay</span></span>
+                        <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted">Villa Mediterania</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-muted">
+                    <a href="#beranda" class="hover:text-espresso transition">Beranda</a>
+                    <a href="#katalog" class="hover:text-espresso transition">Koleksi Vila</a>
+                    <a href="#galeri" class="hover:text-espresso transition">Galeri & Suasana</a>
+                    <a href="#keunggulan" class="hover:text-espresso transition">Keunggulan</a>
+                    <a href="#kontak" class="hover:text-espresso transition">Kontak</a>
+                </nav>
+
+                <!-- Action Button & Mobile Toggle -->
+                <div class="flex items-center gap-3">
+                    <a href="#katalog" class="hidden sm:inline-flex items-center gap-2 bg-espresso hover:bg-mediterranean text-cream text-sm font-semibold px-5 py-2.5 rounded-full shadow-sm transition active:scale-95">
+                        Reservasi Sekarang
+                    </a>
+                    <button id="mobileMenuBtn" class="md:hidden p-2 rounded-xl text-espresso hover:bg-sand transition" aria-label="Menu">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-cream border-b border-borderwarm/60 px-4 pt-2 pb-5 space-y-2">
+            <a href="#beranda" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-espresso hover:bg-sand">Beranda</a>
+            <a href="#katalog" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-espresso hover:bg-sand">Koleksi Vila</a>
+            <a href="#galeri" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-espresso hover:bg-sand">Galeri & Suasana</a>
+            <a href="#keunggulan" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-espresso hover:bg-sand">Keunggulan</a>
+            <a href="#kontak" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-espresso hover:bg-sand">Kontak</a>
+        </div>
+    </header>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section id="beranda" class="relative px-4 sm:px-6 lg:px-8 pt-6 pb-14 max-w-7xl mx-auto">
+        <div class="relative rounded-[2.5rem] overflow-hidden shadow-2xl min-h-[520px] sm:min-h-[580px] flex flex-col justify-center items-center text-center px-5 sm:px-8 py-16">
+            <!-- Background Foto Villa Mediterania -->
+            <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1800&q=85"
+                 onerror="this.src='https://placehold.co/1800x900/4A3222/F9F6F0?text=SinggahStay+Villa+Mediterania'"
+                 alt="Villa bergaya Mediterania SinggahStay"
+                 class="absolute inset-0 w-full h-full object-cover">
+            <!-- Warm Espresso Overlay -->
+            <div class="absolute inset-0 bg-gradient-to-b from-espresso/60 via-espresso/45 to-espresso/80"></div>
+
+            <!-- Content -->
+            <div class="relative z-10 max-w-4xl mx-auto w-full">
+                <span class="inline-flex items-center gap-2 bg-cream/15 backdrop-blur-md text-cream border border-cream/30 text-xs font-semibold uppercase tracking-widest px-4 py-1.5 rounded-full mb-5">
+                    Arsitektur Mediterania • Nuansa Hangat
+                </span>
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-cream leading-[1.15] tracking-tight mb-4">
+                    Temukan Tempat Singgah Terbaik untuk Rehat Sejenak.
+                </h1>
+                <p class="text-cream/90 text-sm sm:text-lg max-w-2xl mx-auto mb-10 leading-relaxed font-normal">
+                    Pilihan vila, kabin, dan glamping bergaya Mediterania terkurasi dengan suasana hangat, estetik, dan fasilitas lengkap untuk akhir pekanmu.
+                </p>
+
+                <!-- Search Bar Interaktif (Lokasi, Check-in, Check-out, Tamu) -->
+                <div class="bg-cream p-3 sm:p-4 rounded-3xl lg:rounded-full shadow-2xl border border-borderwarm/70 max-w-4xl mx-auto">
+                    <form id="searchForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-center">
+                        <!-- Lokasi -->
+                        <div class="lg:col-span-3 flex items-center gap-2.5 px-3 py-2 bg-sand/60 lg:bg-transparent rounded-2xl lg:rounded-none lg:border-r border-borderwarm text-left">
+                            <svg class="w-5 h-5 text-mediterranean shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                            <div class="w-full">
+                                <label for="searchLokasi" class="block text-[10px] font-bold uppercase tracking-wider text-muted">Lokasi</label>
+                                <select id="searchLokasi" class="w-full bg-transparent text-xs sm:text-sm font-semibold text-espresso focus:outline-none cursor-pointer">
+                                    <option value="Semua">Semua Lokasi</option>
+                                    <option value="Bandung">Lembang, Bandung</option>
+                                    <option value="Puncak">Cisarua, Puncak</option>
+                                    <option value="Bali">Canggu, Bali</option>
+                                    <option value="Garut">Garut, Jawa Barat</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Check-in (Flatpickr) -->
+                        <div class="lg:col-span-3 flex items-center gap-2 px-3 py-2 bg-sand/60 lg:bg-transparent rounded-2xl lg:rounded-none lg:border-r border-borderwarm text-left">
+                            <svg class="w-4 h-4 text-mediterranean shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                            </svg>
+                            <div class="w-full">
+                                <label for="searchCheckIn" class="block text-[10px] font-bold uppercase tracking-wider text-muted">Check-in</label>
+                                <input type="text" id="searchCheckIn" placeholder="Pilih tanggal" readonly
+                                    class="w-full bg-transparent text-xs sm:text-sm font-semibold text-espresso focus:outline-none cursor-pointer placeholder:text-muted/60">
+                            </div>
+                        </div>
+
+                        <!-- Check-out (Flatpickr) -->
+                        <div class="lg:col-span-3 flex items-center gap-2 px-3 py-2 bg-sand/60 lg:bg-transparent rounded-2xl lg:rounded-none lg:border-r border-borderwarm text-left">
+                            <svg class="w-4 h-4 text-mediterranean shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                            </svg>
+                            <div class="w-full">
+                                <label for="searchCheckOut" class="block text-[10px] font-bold uppercase tracking-wider text-muted">Check-out</label>
+                                <input type="text" id="searchCheckOut" placeholder="Pilih tanggal" readonly
+                                    class="w-full bg-transparent text-xs sm:text-sm font-semibold text-espresso focus:outline-none cursor-pointer placeholder:text-muted/60">
+                            </div>
+                        </div>
+
+                        <!-- Jumlah Tamu & Tombol Cari -->
+                        <div class="lg:col-span-3 flex items-center justify-between gap-2 pl-3 pr-1 py-1 bg-sand/60 lg:bg-transparent rounded-2xl lg:rounded-none">
+                            <div class="text-left flex-1">
+                                <label for="searchGuests" class="block text-[10px] font-bold uppercase tracking-wider text-muted">Tamu</label>
+                                <select id="searchGuests" class="w-full bg-transparent text-xs sm:text-sm font-semibold text-espresso focus:outline-none cursor-pointer">
+                                    <option value="1">1 Tamu</option>
+                                    <option value="2" selected>2 Tamu</option>
+                                    <option value="3">3 Tamu</option>
+                                    <option value="4">4 Tamu</option>
+                                    <option value="8">5-8 Tamu</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="bg-espresso hover:bg-mediterranean text-cream font-semibold text-xs sm:text-sm px-5 py-3 rounded-xl lg:rounded-full transition shadow-md shrink-0 active:scale-95">
+                                Cari
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= KATALOG & FILTER KATEGORI ================= -->
+    <section id="katalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+            <span class="text-mediterranean font-bold text-xs uppercase tracking-[0.2em]">Koleksi Pilihan</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso mt-1.5">Ruang Singgah Bernuansa Mediterania</h2>
+            <p class="text-muted text-sm sm:text-base mt-2">Pilih kategori yang paling sesuai dengan rencana liburan santaimu.</p>
+        </div>
+
+        <!-- Filter Kategori Pills -->
+        <div id="categoryFilter" class="flex flex-wrap justify-center gap-2.5 mb-10">
+            <button data-category="Semua" class="cat-btn active bg-espresso text-cream text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full border border-espresso transition shadow-sm">
+                Semua
+            </button>
+            <button data-category="Cabin / Alam" class="cat-btn bg-sand text-espresso hover:bg-mediterranean-light text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full border border-borderwarm transition">
+                Cabin / Alam
+            </button>
+            <button data-category="Vila Keluarga" class="cat-btn bg-sand text-espresso hover:bg-mediterranean-light text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full border border-borderwarm transition">
+                Vila Keluarga
+            </button>
+            <button data-category="Tropis / Estetik" class="cat-btn bg-sand text-espresso hover:bg-mediterranean-light text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full border border-borderwarm transition">
+                Tropis / Estetik
+            </button>
+            <button data-category="Glamping" class="cat-btn bg-sand text-espresso hover:bg-mediterranean-light text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full border border-borderwarm transition">
+                Glamping
+            </button>
+        </div>
+
+        <!-- Grid Properti (4 Properti Utama) -->
+        <div id="catalogGrid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Dirender via JavaScript -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden text-center py-16 bg-sand/60 rounded-3xl border border-borderwarm/60">
+            <h3 class="font-serif text-2xl font-bold text-espresso mb-2">Vila tidak ditemukan</h3>
+            <p class="text-muted text-sm mb-5">Coba pilih lokasi atau kategori lain untuk melihat koleksi kami.</p>
+            <button onclick="resetAllFilters()" class="bg-espresso hover:bg-mediterranean text-cream text-sm font-semibold px-6 py-2.5 rounded-full transition">
+                Tampilkan Semua Koleksi
+            </button>
+        </div>
+    </section>
+
+    <!-- ================= SECTION GALERI & SUASANA ================= -->
+    <section id="galeri" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+            <span class="text-mediterranean font-bold text-xs uppercase tracking-[0.2em]">Galeri & Suasana</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso mt-1.5">Intip Kehangatan Setiap Sudutnya</h2>
+            <p class="text-muted text-sm sm:text-base mt-2">Klik foto mana saja untuk melihat tampilan penuh secara lebih dekat.</p>
+        </div>
+
+        <!-- Grid 8 Foto Estetik -->
+        <div id="galleryGrid" class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5">
+            <!-- Dirender via JavaScript -->
+        </div>
+    </section>
+
+    <!-- ================= KEUNGGULAN SINGGAHSTAY ================= -->
+    <section id="keunggulan" class="bg-sand border-y border-borderwarm/70 py-16 mt-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-xl mx-auto mb-12">
+                <span class="text-mediterranean font-bold text-xs uppercase tracking-[0.2em]">Kenapa SinggahStay</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso mt-1.5">Kenyamanan Tanpa Kompromi</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+                <!-- Lokasi Terkurasi -->
+                <div class="bg-cream p-8 rounded-3xl border border-borderwarm/50 text-center shadow-sm hover:shadow-md transition">
+                    <div class="w-14 h-14 mx-auto rounded-t-full rounded-b-xl bg-mediterranean-light text-mediterranean flex items-center justify-center mb-5">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-espresso mb-2">Lokasi Terkurasi</h3>
+                    <p class="text-muted text-sm leading-relaxed">
+                        Setiap properti telah melewati kurasi langsung untuk memastikan estetika Mediterania, kebersihan, dan ketenangan suasana.
+                    </p>
+                </div>
+
+                <!-- Harga Transparan -->
+                <div class="bg-cream p-8 rounded-3xl border border-borderwarm/50 text-center shadow-sm hover:shadow-md transition">
+                    <div class="w-14 h-14 mx-auto rounded-t-full rounded-b-xl bg-mediterranean-light text-mediterranean flex items-center justify-center mb-5">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-espresso mb-2">Harga Transparan</h3>
+                    <p class="text-muted text-sm leading-relaxed">
+                        Tidak ada biaya tersembunyi saat pemesanan. Estimasi total malam dihitung otomatis dan jujur sejak awal.
+                    </p>
+                </div>
+
+                <!-- Reservasi Cepat -->
+                <div class="bg-cream p-8 rounded-3xl border border-borderwarm/50 text-center shadow-sm hover:shadow-md transition">
+                    <div class="w-14 h-14 mx-auto rounded-t-full rounded-b-xl bg-mediterranean-light text-mediterranean flex items-center justify-center mb-5">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-espresso mb-2">Reservasi Cepat</h3>
+                    <p class="text-muted text-sm leading-relaxed">
+                        Pesan langsung tanpa ribet membuat akun. Pesananmu terhubung otomatis ke WhatsApp admin untuk konfirmasi instan.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ELEGAN ================= -->
+    <footer id="kontak" class="bg-espresso text-cream pt-14 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-cream/15">
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-9 h-9 rounded-t-full rounded-b-lg bg-mediterranean text-cream flex items-center justify-center">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                            </svg>
+                        </div>
+                        <span class="font-serif text-2xl font-bold">Singgah<span class="text-sand italic">Stay</span></span>
+                    </div>
+                    <p class="text-cream/75 italic font-serif text-lg">
+                        "Ruang tenang untuk setiap cerita liburanmu."
+                    </p>
+                </div>
+
+                <!-- Navigasi -->
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-widest text-sand/70 mb-4">Navigasi</h4>
+                    <ul class="space-y-2.5 text-sm text-cream/85">
+                        <li><a href="#beranda" class="hover:text-sand transition">Beranda</a></li>
+                        <li><a href="#katalog" class="hover:text-sand transition">Koleksi Vila</a></li>
+                        <li><a href="#galeri" class="hover:text-sand transition">Galeri & Suasana</a></li>
+                        <li><a href="#keunggulan" class="hover:text-sand transition">Keunggulan</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kontak -->
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-widest text-sand/70 mb-4">Hubungi Kami</h4>
+                    <ul class="space-y-2.5 text-sm text-cream/85">
+                        <li>WhatsApp: <a href="https://wa.me/6285266107672" target="_blank" rel="noopener noreferrer" class="hover:text-sand underline decoration-cream/30">+62 852-6610-7672</a></li>
+                        <li>Email: <a href="mailto:halo@singgahstay.id" class="hover:text-sand">halo@singgahstay.id</a></li>
+                        <li>Instagram: <a href="https://www.instagram.com/villa_4k/?utm_source=ig_web_button_share_sheet" target="_blank" rel="noopener noreferrer" class="hover:text-sand underline decoration-cream/30">@villa_4k</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 text-center text-xs text-cream/60">
+                &copy; 2026 SinggahStay. Seluruh hak cipta dilindungi.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= MODAL DETAIL & RESERVASI (MULTI-PHOTO GALLERY) ================= -->
+    <div id="bookingModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso/75 backdrop-blur-sm overflow-y-auto">
+        <div class="modal-animate relative bg-cream rounded-3xl shadow-2xl w-full max-w-4xl overflow-hidden my-auto border border-borderwarm">
+            <!-- Tombol Tutup -->
+            <button id="closeModalBtn" class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-cream/95 hover:bg-white text-espresso flex items-center justify-center shadow-md transition" aria-label="Tutup">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 max-h-[90vh] overflow-y-auto">
+                <!-- Kolom Kiri: Multi-Photo Gallery & Info Properti -->
+                <div class="lg:col-span-6 bg-sand/40 flex flex-col">
+                    <!-- Main Image Slider -->
+                    <div class="relative h-64 sm:h-72 shrink-0 overflow-hidden bg-espresso/10">
+                        <img id="modalImage" src="" alt="Foto Vila" class="w-full h-full object-cover transition-opacity duration-300">
+                        <!-- Badge Kategori -->
+                        <span id="modalCategory" class="absolute bottom-3 left-3 bg-cream/95 text-espresso text-xs font-bold px-3.5 py-1 rounded-full shadow"></span>
+                        <!-- Counter Foto -->
+                        <span id="modalPhotoCounter" class="absolute bottom-3 right-3 bg-espresso/80 backdrop-blur-sm text-cream text-xs font-semibold px-3 py-1 rounded-full">1 / 4</span>
+                        <!-- Tombol Prev -->
+                        <button type="button" id="modalPrevBtn" aria-label="Foto sebelumnya"
+                            class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-cream/90 hover:bg-white text-espresso flex items-center justify-center shadow-md transition active:scale-95">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                            </svg>
+                        </button>
+                        <!-- Tombol Next -->
+                        <button type="button" id="modalNextBtn" aria-label="Foto berikutnya"
+                            class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-cream/90 hover:bg-white text-espresso flex items-center justify-center shadow-md transition active:scale-95">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Deretan Thumbnail -->
+                    <div id="modalThumbnails" class="flex gap-2 p-3 bg-sand/70 border-b border-borderwarm/50 overflow-x-auto no-scrollbar">
+                        <!-- Dirender via JS -->
+                    </div>
+
+                    <!-- Info Properti -->
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <h3 id="modalTitle" class="font-serif text-2xl sm:text-3xl font-bold text-espresso"></h3>
+                            <p id="modalLocation" class="text-mediterranean text-sm font-semibold mt-0.5"></p>
+                            <p id="modalCapacity" class="text-xs font-semibold text-muted mt-2 bg-sand px-3 py-1.5 rounded-lg inline-block"></p>
+                            <p id="modalDesc" class="text-espresso/85 text-sm leading-relaxed mt-3"></p>
+
+                            <div class="mt-4">
+                                <h4 class="text-xs font-bold uppercase tracking-wider text-muted mb-2">Fasilitas Lengkap</h4>
+                                <div id="modalFacilities" class="flex flex-wrap gap-1.5"></div>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-borderwarm/60 flex items-baseline justify-between">
+                            <span class="text-xs text-muted font-medium">Tarif per malam</span>
+                            <span id="modalPrice" class="text-xl font-extrabold text-espresso"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Form Reservasi Otomatis -->
+                <div class="lg:col-span-6 p-6 bg-cream">
+                    <h4 class="font-serif text-2xl font-bold text-espresso mb-1">Reservasi Menginap</h4>
+                    <p class="text-xs text-muted mb-5">Pilih tanggal menginap untuk melihat estimasi harga otomatis.</p>
+
+                    <form id="bookingForm" class="space-y-4">
+                        <div>
+                            <label for="guestName" class="block text-xs font-bold text-espresso mb-1">Nama Lengkap</label>
+                            <input type="text" id="guestName" required placeholder="Contoh: Nadia Pratama"
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-borderwarm text-sm text-espresso focus:outline-none focus:ring-2 focus:ring-mediterranean/40 focus:border-mediterranean">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label for="modalCheckIn" class="block text-xs font-bold text-espresso mb-1">Check-in</label>
+                                <input type="text" id="modalCheckIn" required readonly placeholder="Pilih tanggal"
+                                    class="w-full px-3 py-2.5 rounded-xl bg-white border border-borderwarm text-sm text-espresso focus:outline-none focus:ring-2 focus:ring-mediterranean/40 focus:border-mediterranean cursor-pointer">
+                            </div>
+                            <div>
+                                <label for="modalCheckOut" class="block text-xs font-bold text-espresso mb-1">Check-out</label>
+                                <input type="text" id="modalCheckOut" required readonly placeholder="Pilih tanggal"
+                                    class="w-full px-3 py-2.5 rounded-xl bg-white border border-borderwarm text-sm text-espresso focus:outline-none focus:ring-2 focus:ring-mediterranean/40 focus:border-mediterranean cursor-pointer">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="modalGuests" class="block text-xs font-bold text-espresso mb-1">Jumlah Tamu</label>
+                            <select id="modalGuests"
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-borderwarm text-sm text-espresso focus:outline-none focus:ring-2 focus:ring-mediterranean/40 focus:border-mediterranean cursor-pointer">
+                                <option value="1">1 Orang</option>
+                                <option value="2" selected>2 Orang</option>
+                                <option value="3">3 Orang</option>
+                                <option value="4">4 Orang</option>
+                                <option value="6">5 - 6 Orang</option>
+                                <option value="8">7 - 8 Orang</option>
+                            </select>
+                        </div>
+
+                        <!-- Kalkulasi Harga Otomatis -->
+                        <div class="bg-sand rounded-2xl p-4 space-y-2 border border-borderwarm/70">
+                            <div class="flex justify-between text-xs text-muted">
+                                <span id="calcLabel">Rp 0 × 1 malam</span>
+                                <span id="calcSubtotal" class="font-semibold text-espresso">Rp 0</span>
+                            </div>
+                            <div class="flex justify-between text-xs text-muted">
+                                <span>Biaya Layanan</span>
+                                <span class="font-semibold text-mediterranean">Gratis</span>
+                            </div>
+                            <div class="pt-2 border-t border-espresso/10 flex justify-between items-center">
+                                <span class="text-sm font-bold text-espresso">Total Estimasi</span>
+                                <span id="calcTotal" class="text-lg font-extrabold text-espresso">Rp 0</span>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full bg-espresso hover:bg-mediterranean text-cream font-bold text-sm py-3.5 rounded-xl shadow-md transition flex items-center justify-center gap-2 active:scale-[0.98]">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                            </svg>
+                            Pesan Sekarang
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= FULLSCREEN LIGHTBOX VIEWER ================= -->
+    <div id="lightboxModal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-espresso/95 backdrop-blur-md p-4">
+        <!-- Counter -->
+        <span id="lightboxCounter" class="absolute top-5 left-5 text-cream/90 text-sm font-semibold bg-cream/10 px-3.5 py-1.5 rounded-full">1 / 8</span>
+        <!-- Tombol Tutup -->
+        <button id="lightboxClose" aria-label="Tutup lightbox"
+            class="absolute top-5 right-5 w-10 h-10 rounded-full bg-cream/15 hover:bg-cream/30 text-cream flex items-center justify-center transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+        </button>
+        <!-- Tombol Prev -->
+        <button id="lightboxPrev" aria-label="Foto sebelumnya"
+            class="absolute left-4 sm:left-8 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-cream/15 hover:bg-cream/30 text-cream flex items-center justify-center transition active:scale-95">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+            </svg>
+        </button>
+        <!-- Tombol Next -->
+        <button id="lightboxNext" aria-label="Foto berikutnya"
+            class="absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-cream/15 hover:bg-cream/30 text-cream flex items-center justify-center transition active:scale-95">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+            </svg>
+        </button>
+        <!-- Gambar & Caption -->
+        <div class="max-w-5xl w-full flex flex-col items-center">
+            <img id="lightboxImg" src="" alt="Preview Foto" class="max-h-[78vh] w-auto max-w-full rounded-2xl shadow-2xl object-contain">
+            <p id="lightboxCaption" class="text-cream text-sm sm:text-base font-medium mt-4 text-center"></p>
+        </div>
+    </div>
+
+    <!-- ================= TOAST NOTIFIKASI ================= -->
+    <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[80] bg-espresso text-cream px-5 py-3 rounded-2xl shadow-2xl items-center gap-3 text-sm font-semibold toast-animate">
+        <span class="w-5 h-5 rounded-full bg-mediterranean text-cream flex items-center justify-center shrink-0 text-xs">✓</span>
+        <span id="toastMessage">Mengarahkan ke WhatsApp Admin...</span>
+    </div>
+
+    <!-- ================= FLOATING WHATSAPP BUTTON ================= -->
+    <a href="https://wa.me/6285266107672?text=Halo%20Admin%20SinggahStay!%20Saya%20ingin%20bertanya%20seputar%20reservasi%20villa."
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Hubungi via WhatsApp"
+       class="fixed bottom-6 right-6 z-40 bg-mediterranean hover:bg-espresso text-cream p-3.5 sm:px-5 sm:py-3.5 rounded-full shadow-2xl flex items-center gap-2.5 transition duration-300 hover:scale-105 active:scale-95 border border-cream/20">
+        <svg class="w-6 h-6 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M20.52 3.48A11.86 11.86 0 0012.04 0C5.46 0 .1 5.36.1 11.94c0 2.1.55 4.15 1.6 5.96L0 24l6.26-1.64a11.9 11.9 0 005.78 1.48h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.47-8.42zM12.05 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.71.97.99-3.62-.23-.37a9.86 9.86 0 01-1.51-5.25c0-5.45 4.44-9.89 9.89-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.9 6.99c0 5.45-4.44 9.89-9.89 9.89zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.04-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+        </svg>
+        <span class="hidden sm:inline text-sm font-semibold">Chat WhatsApp</span>
+    </a>
+
+    <!-- ================= FLATPICKR JS ================= -->
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+    <!-- ================= APPLICATION JS ================= -->
+    <script>
+        // Data 4 Properti Utama (masing-masing dengan 4 foto Unsplash unik)
+        const properties = [
+            {
+                id: 1,
+                name: "Pinewood Cabin",
+                location: "Lembang, Bandung",
+                cityKey: "Bandung",
+                category: "Cabin / Alam",
+                price: 1450000,
+                capacity: "4 Tamu • 2 Kamar Tidur • 2 Kamar Mandi",
+                images: [
+                    "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1542718610-a1d656d1884c?auto=format&fit=crop&w=1000&q=80"
+                ],
+                facilities: ["WiFi Cepat", "Air Panas", "Area BBQ", "Dapur Mini", "Balkon Pemandangan Hutan", "Parkir Gratis"],
+                description: "Kabin bernuansa kayu dan dinding plaster hangat ala Mediterania di tengah sejuknya hutan pinus Lembang. Cocok untuk healing bersama pasangan atau keluarga kecil, lengkap dengan area api unggun untuk malam yang dingin."
+            },
+            {
+                id: 2,
+                name: "Villa Senja",
+                location: "Cisarua, Puncak",
+                cityKey: "Puncak",
+                category: "Vila Keluarga",
+                price: 2200000,
+                capacity: "8 Tamu • 3 Kamar Tidur • 3 Kamar Mandi",
+                images: [
+                    "https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1000&q=80"
+                ],
+                facilities: ["Kolam Renang Pribadi", "WiFi", "Smart TV (Netflix)", "Karaoke Set", "Dapur Lengkap", "Gazebo"],
+                description: "Vila luas berkonsep terakota dan lengkungan arsitektur klasik dengan pemandangan perbukitan hijau langsung dari tepi kolam renang. Dirancang nyaman untuk liburan rombongan dengan akses jalan yang mudah dijangkau."
+            },
+            {
+                id: 3,
+                name: "Casa Bumi",
+                location: "Canggu, Bali",
+                cityKey: "Bali",
+                category: "Tropis / Estetik",
+                price: 1850000,
+                capacity: "2 Tamu • 1 Kamar Tidur • 1 Kamar Mandi",
+                images: [
+                    "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1000&q=80"
+                ],
+                facilities: ["Private Plunge Pool", "Sarapan Gratis", "WiFi 100 Mbps", "Workspace", "Coffee Maker"],
+                description: "Vila bergaya minimalis Mediterania-tropis dengan pencahayaan alami yang maksimal dan palet warna cream-coklat yang menenangkan. Hanya 10 menit dari pantai dan dikelilingi deretan kafe estetik di Canggu."
+            },
+            {
+                id: 4,
+                name: "Glamping Langit",
+                location: "Garut, Jawa Barat",
+                cityKey: "Garut",
+                category: "Glamping",
+                price: 950000,
+                capacity: "2–3 Tamu • 1 Tenda Dome • 1 Kamar Mandi Dalam",
+                images: [
+                    "https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1537905569824-f89f14cceb68?auto=format&fit=crop&w=1000&q=80",
+                    "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=1000&q=80"
+                ],
+                facilities: ["Air Hangat Alami", "Sarapan", "Pemandangan Gunung", "Area Api Unggun", "Stopkontak"],
+                description: "Rasakan pengalaman berkemah mewah bernuansa bohemian Mediterania tanpa repot, lengkap dengan pemandangan matahari terbit langsung dari depan tenda dan udara pegunungan Garut yang segar."
+            }
+        ];
+
+        // Data 8 Foto Section Galeri & Suasana
+        const galleryItems = [
+            {
+                src: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1200&q=80",
+                caption: "Fasad Villa Mediterania & Kolam Pribadi saat Sore"
+            },
+            {
+                src: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80",
+                caption: "Ruang Tamu Hangat dengan Palet Coklat & Cream"
+            },
+            {
+                src: "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1200&q=80",
+                caption: "Kamar Tidur Utama Bernuansa Linen Alami"
+            },
+            {
+                src: "https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?auto=format&fit=crop&w=1200&q=80",
+                caption: "Teras Kolam Renang Villa Senja, Puncak"
+            },
+            {
+                src: "https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1200&q=80",
+                caption: "Suasana Tenang Pinewood Cabin di Tengah Hutan"
+            },
+            {
+                src: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
+                caption: "Sudut Ruang Makan & Dapur Terbuka Casa Bumi"
+            },
+            {
+                src: "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=1200&q=80",
+                caption: "Pemandangan Pagi dari Glamping Langit, Garut"
+            },
+            {
+                src: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80",
+                caption: "Arsitektur Modern Tropis yang Elegan"
+            }
+        ];
+
+        // State
+        let activeCategory = 'Semua';
+        let selectedProperty = null;
+        let currentModalImgIdx = 0;
+        let currentLightboxIdx = 0;
+
+        // Flatpickr Instances
+        let fpSearchIn, fpSearchOut, fpModalIn, fpModalOut;
+
+        // DOM References
+        const catalogGrid = document.getElementById('catalogGrid');
+        const galleryGrid = document.getElementById('galleryGrid');
+        const emptyState = document.getElementById('emptyState');
+        const categoryButtons = document.querySelectorAll('.cat-btn');
+        const searchForm = document.getElementById('searchForm');
+        const searchLokasi = document.getElementById('searchLokasi');
+        const searchGuests = document.getElementById('searchGuests');
+
+        // Modal DOM
+        const bookingModal = document.getElementById('bookingModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const bookingForm = document.getElementById('bookingForm');
+        const modalGuests = document.getElementById('modalGuests');
+        const modalImage = document.getElementById('modalImage');
+        const modalPhotoCounter = document.getElementById('modalPhotoCounter');
+        const modalThumbnails = document.getElementById('modalThumbnails');
+        const calcLabel = document.getElementById('calcLabel');
+        const calcSubtotal = document.getElementById('calcSubtotal');
+        const calcTotal = document.getElementById('calcTotal');
+
+        // Lightbox DOM
+        const lightboxModal = document.getElementById('lightboxModal');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxCaption = document.getElementById('lightboxCaption');
+        const lightboxCounter = document.getElementById('lightboxCounter');
+
+        // Helper Format Rupiah
+        function formatRupiah(num) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(num);
+        }
+
+        // Helper Format Tanggal YYYY-MM-DD
+        function formatDateISO(date) {
+            const y = date.getFullYear();
+            const m = String(date.getMonth() + 1).padStart(2, '0');
+            const d = String(date.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        // Inisialisasi Flatpickr Bertema Mediterania
+        function initFlatpickr() {
+            const today = new Date();
+            const tomorrow = new Date(today);
+            tomorrow.setDate(today.getDate() + 1);
+            const dayAfter = new Date(today);
+            dayAfter.setDate(today.getDate() + 2);
+
+            const commonOpts = {
+                dateFormat: "Y-m-d",
+                altInput: true,
+                altFormat: "d M Y",
+                disableMobile: true,
+            };
+
+            fpSearchOut = flatpickr("#searchCheckOut", {
+                ...commonOpts,
+                minDate: tomorrow,
+                defaultDate: dayAfter,
+            });
+
+            fpSearchIn = flatpickr("#searchCheckIn", {
+                ...commonOpts,
+                minDate: today,
+                defaultDate: tomorrow,
+                onChange: function(selectedDates) {
+                    if (selectedDates.length > 0) {
+                        const nextDay = new Date(selectedDates[0]);
+                        nextDay.setDate(nextDay.getDate() + 1);
+                        fpSearchOut.set("minDate", nextDay);
+                        if (!fpSearchOut.selectedDates[0] || fpSearchOut.selectedDates[0] <= selectedDates[0]) {
+                            fpSearchOut.setDate(nextDay);
+                        }
+                    }
+                }
+            });
+
+            fpModalOut = flatpickr("#modalCheckOut", {
+                ...commonOpts,
+                minDate: tomorrow,
+                defaultDate: dayAfter,
+                onChange: calculateTotal
+            });
+
+            fpModalIn = flatpickr("#modalCheckIn", {
+                ...commonOpts,
+                minDate: today,
+                defaultDate: tomorrow,
+                onChange: function(selectedDates) {
+                    if (selectedDates.length > 0) {
+                        const nextDay = new Date(selectedDates[0]);
+                        nextDay.setDate(nextDay.getDate() + 1);
+                        fpModalOut.set("minDate", nextDay);
+                        if (!fpModalOut.selectedDates[0] || fpModalOut.selectedDates[0] <= selectedDates[0]) {
+                            fpModalOut.setDate(nextDay);
+                        }
+                    }
+                    calculateTotal();
+                }
+            });
+        }
+
+        // Render Katalog Properti
+        function renderCatalog() {
+            const locFilter = searchLokasi.value;
+
+            const filtered = properties.filter(item => {
+                const matchCat = activeCategory === 'Semua' || item.category === activeCategory;
+                const matchLoc = locFilter === 'Semua' || item.cityKey === locFilter;
+                return matchCat && matchLoc;
+            });
+
+            catalogGrid.innerHTML = '';
+
+            if (filtered.length === 0) {
+                catalogGrid.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            catalogGrid.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+
+            filtered.forEach(item => {
+                const facBadges = item.facilities.slice(0, 4).map(f =>
+                    `<span class="text-[11px] font-medium bg-cream text-espresso/85 border border-borderwarm/60 px-2.5 py-1 rounded-full">${f}</span>`
+                ).join('');
+
+                const card = document.createElement('article');
+                card.className = "bg-sand/70 rounded-[2rem] overflow-hidden border border-borderwarm/70 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col group";
+                card.innerHTML = `
+                    <div class="relative h-64 overflow-hidden cursor-pointer" onclick="openModal(${item.id})">
+                        <img src="${item.images[0]}"
+                             onerror="this.src='https://placehold.co/1000x650/EFE8DC/4A3222?text=${encodeURIComponent(item.name)}'"
+                             alt="${item.name}"
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-4 left-4 bg-cream/95 backdrop-blur-sm text-espresso text-xs font-bold px-3.5 py-1.5 rounded-full shadow-sm">
+                            ${item.category}
+                        </span>
+                        <span class="absolute bottom-3 right-3 bg-espresso/75 backdrop-blur-sm text-cream text-[11px] font-semibold px-2.5 py-1 rounded-full">
+                            ${item.images.length} Foto
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <p class="text-xs font-bold uppercase tracking-wider text-mediterranean mb-1">${item.location}</p>
+                            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-espresso group-hover:text-mediterranean transition">${item.name}</h3>
+                            <p class="text-xs font-medium text-muted mt-1">${item.capacity}</p>
+                            <p class="text-sm text-espresso/80 leading-relaxed mt-3 line-clamp-2">${item.description}</p>
+                            <div class="flex flex-wrap gap-1.5 mt-4">${facBadges}</div>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-borderwarm/60 flex items-center justify-between gap-3">
+                            <div>
+                                <span class="block text-lg sm:text-xl font-extrabold text-espresso">${formatRupiah(item.price)}</span>
+                                <span class="text-[11px] text-muted font-medium">per malam</span>
+                            </div>
+                            <button onclick="openModal(${item.id})" class="bg-espresso hover:bg-mediterranean text-cream text-xs sm:text-sm font-semibold px-5 py-3 rounded-full transition shadow-sm active:scale-95">
+                                Lihat Detail & Pesan
+                            </button>
+                        </div>
+                    </div>
+                `;
+                catalogGrid.appendChild(card);
+            });
+        }
+
+        // Render Section Galeri & Suasana (8 Foto)
+        function renderGallery() {
+            galleryGrid.innerHTML = galleryItems.map((g, idx) => `
+                <button type="button" onclick="openLightbox(${idx})"
+                    class="group relative aspect-square sm:aspect-[4/3] rounded-2xl overflow-hidden bg-sand border border-borderwarm/60 shadow-sm focus:outline-none focus:ring-2 focus:ring-mediterranean">
+                    <img src="${g.src}"
+                         onerror="this.src='https://placehold.co/600x450/EFE8DC/4A3222?text=SinggahStay'"
+                         alt="${g.caption}"
+                         class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-espresso/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-3 text-left">
+                        <span class="text-cream text-xs font-semibold leading-snug line-clamp-2">${g.caption}</span>
+                    </div>
+                </button>
+            `).join('');
+        }
+
+        // Filter Kategori
+        categoryButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                categoryButtons.forEach(b => {
+                    b.classList.remove('active', 'bg-espresso', 'text-cream', 'border-espresso', 'shadow-sm');
+                    b.classList.add('bg-sand', 'text-espresso', 'border-borderwarm');
+                });
+                btn.classList.add('active', 'bg-espresso', 'text-cream', 'border-espresso', 'shadow-sm');
+                btn.classList.remove('bg-sand', 'border-borderwarm');
+                activeCategory = btn.dataset.category;
+                renderCatalog();
+            });
+        });
+
+        // Search Form Submit
+        searchForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (fpSearchIn.selectedDates[0]) fpModalIn.setDate(fpSearchIn.selectedDates[0], true);
+            if (fpSearchOut.selectedDates[0]) fpModalOut.setDate(fpSearchOut.selectedDates[0], true);
+            modalGuests.value = searchGuests.value;
+            renderCatalog();
+            document.getElementById('katalog').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        searchLokasi.addEventListener('change', renderCatalog);
+
+        function resetAllFilters() {
+            searchLokasi.value = 'Semua';
+            activeCategory = 'Semua';
+            categoryButtons[0].click();
+        }
+
+        // ===== MULTI-PHOTO GALLERY DI MODAL =====
+        function updateModalGallery() {
+            if (!selectedProperty) return;
+            const imgs = selectedProperty.images;
+            modalImage.src = imgs[currentModalImgIdx];
+            modalPhotoCounter.textContent = `${currentModalImgIdx + 1} / ${imgs.length}`;
+
+            modalThumbnails.innerHTML = imgs.map((url, idx) => `
+                <button type="button" onclick="setModalImage(${idx})"
+                    class="shrink-0 w-16 h-12 rounded-lg overflow-hidden border-2 transition ${idx === currentModalImgIdx ? 'border-mediterranean ring-1 ring-mediterranean/40 scale-105' : 'border-transparent opacity-70 hover:opacity-100'}">
+                    <img src="${url}" alt="Thumbnail ${idx + 1}" class="w-full h-full object-cover">
+                </button>
+            `).join('');
+        }
+
+        function setModalImage(idx) {
+            currentModalImgIdx = idx;
+            updateModalGallery();
+        }
+
+        document.getElementById('modalPrevBtn').addEventListener('click', () => {
+            if (!selectedProperty) return;
+            currentModalImgIdx = (currentModalImgIdx - 1 + selectedProperty.images.length) % selectedProperty.images.length;
+            updateModalGallery();
+        });
+
+        document.getElementById('modalNextBtn').addEventListener('click', () => {
+            if (!selectedProperty) return;
+            currentModalImgIdx = (currentModalImgIdx + 1) % selectedProperty.images.length;
+            updateModalGallery();
+        });
+
+        // ===== KALKULASI HARGA OTOMATIS =====
+        function calculateTotal() {
+            if (!selectedProperty || !fpModalIn || !fpModalOut) return { nights: 1, total: 0 };
+
+            const checkIn = fpModalIn.selectedDates[0];
+            const checkOut = fpModalOut.selectedDates[0];
+            let nights = 1;
+            if (checkIn && checkOut) {
+                nights = Math.ceil((checkOut - checkIn) / (1000 * 60 * 60 * 24));
+                if (nights < 1) nights = 1;
+            }
+
+            const total = nights * selectedProperty.price;
+            calcLabel.textContent = `${formatRupiah(selectedProperty.price)} × ${nights} malam`;
+            calcSubtotal.textContent = formatRupiah(total);
+            calcTotal.textContent = formatRupiah(total);
+
+            return { nights, total };
+        }
+
+        // Buka Modal Detail
+        function openModal(id) {
+            selectedProperty = properties.find(p => p.id === id);
+            if (!selectedProperty) return;
+
+            currentModalImgIdx = 0;
+            updateModalGallery();
+
+            document.getElementById('modalCategory').textContent = selectedProperty.category;
+            document.getElementById('modalTitle').textContent = selectedProperty.name;
+            document.getElementById('modalLocation').textContent = selectedProperty.location;
+            document.getElementById('modalCapacity').textContent = selectedProperty.capacity;
+            document.getElementById('modalDesc').textContent = selectedProperty.description;
+            document.getElementById('modalPrice').textContent = formatRupiah(selectedProperty.price);
+
+            document.getElementById('modalFacilities').innerHTML = selectedProperty.facilities.map(f =>
+                `<span class="text-xs font-medium bg-cream border border-borderwarm/70 text-espresso px-3 py-1 rounded-full">✓ ${f}</span>`
+            ).join('');
+
+            calculateTotal();
+
+            bookingModal.classList.remove('hidden');
+            bookingModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            bookingModal.classList.add('hidden');
+            bookingModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        closeModalBtn.addEventListener('click', closeModal);
+        bookingModal.addEventListener('click', (e) => {
+            if (e.target === bookingModal) closeModal();
+        });
+
+        // ===== FULLSCREEN LIGHTBOX VIEWER =====
+        function openLightbox(idx) {
+            currentLightboxIdx = idx;
+            updateLightbox();
+            lightboxModal.classList.remove('hidden');
+            lightboxModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function updateLightbox() {
+            const item = galleryItems[currentLightboxIdx];
+            lightboxImg.src = item.src;
+            lightboxCaption.textContent = item.caption;
+            lightboxCounter.textContent = `${currentLightboxIdx + 1} / ${galleryItems.length}`;
+        }
+
+        function closeLightbox() {
+            lightboxModal.classList.add('hidden');
+            lightboxModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+        document.getElementById('lightboxPrev').addEventListener('click', () => {
+            currentLightboxIdx = (currentLightboxIdx - 1 + galleryItems.length) % galleryItems.length;
+            updateLightbox();
+        });
+        document.getElementById('lightboxNext').addEventListener('click', () => {
+            currentLightboxIdx = (currentLightboxIdx + 1) % galleryItems.length;
+            updateLightbox();
+        });
+        lightboxModal.addEventListener('click', (e) => {
+            if (e.target === lightboxModal) closeLightbox();
+        });
+
+        // Keyboard Controls (Escape & Arrow Keys)
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (!lightboxModal.classList.contains('hidden')) closeLightbox();
+                else if (!bookingModal.classList.contains('hidden')) closeModal();
+            } else if (!lightboxModal.classList.contains('hidden')) {
+                if (e.key === 'ArrowLeft') document.getElementById('lightboxPrev').click();
+                if (e.key === 'ArrowRight') document.getElementById('lightboxNext').click();
+            }
+        });
+
+        // Toast Helper
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3200);
+        }
+
+        // Kirim Pesan Reservasi via WhatsApp
+        bookingForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (!selectedProperty) return;
+
+            const name = document.getElementById('guestName').value.trim();
+            const checkIn = fpModalIn.selectedDates[0] ? formatDateISO(fpModalIn.selectedDates[0]) : '-';
+            const checkOut = fpModalOut.selectedDates[0] ? formatDateISO(fpModalOut.selectedDates[0]) : '-';
+            const guests = modalGuests.value;
+            const { nights, total } = calculateTotal();
+
+            const message = `Halo Admin SinggahStay! 👋\n` +
+                `Saya ingin menanyakan ketersediaan dan melakukan reservasi untuk:\n\n` +
+                `• Nama Pemesan: ${name}\n` +
+                `• Properti: ${selectedProperty.name} (${selectedProperty.location})\n` +
+                `• Check-in: ${checkIn}\n` +
+                `• Check-out: ${checkOut}\n` +
+                `• Jumlah Tamu: ${guests} orang\n` +
+                `• Estimasi Total: ${formatRupiah(total)} (${nights} malam)\n\n` +
+                `Apakah masih tersedia? Terima kasih!`;
+
+            const adminPhone = '6285266107672';
+            const waUrl = `https://wa.me/${adminPhone}?text=${encodeURIComponent(message)}`;
+
+            showToast('Pesanan siap! Membuka WhatsApp admin...');
+            closeModal();
+            setTimeout(() => {
+                window.open(waUrl, '_blank');
+            }, 450);
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Inisialisasi Aplikasi
+        initFlatpickr();
+        renderCatalog();
+        renderGallery();
+    </script>
+</body>
+</html>
